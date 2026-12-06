@@ -607,6 +607,7 @@ jobs:
               ;;
             "SukiSU")
               echo "添加 ${{ inputs.ksu_variant }}..."
+              test -d KernelSU || git clone https://github.com/SukiSU-Nova/SukiSU-Nova.git KernelSU
               curl -LSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/main/kernel/setup.sh" | bash $BRANCH
               ;;
             "BakaSU")
@@ -619,6 +620,7 @@ jobs:
                 exit 1
               fi
               echo "添加 ${{ inputs.ksu_variant }}..."
+              test -d KernelSU || git clone https://github.com/SukiSU-Nova/SukiSU-Nova.git KernelSU
               curl -LSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/main/kernel/setup.sh" | bash $BRANCH
               ;;
           esac
@@ -1483,6 +1485,7 @@ jobs:
           # 配置 defconfig（幂等）
           grep -q '^CONFIG_REKERNEL=y$' "$DEFCONFIG" || echo "CONFIG_REKERNEL=y" >> "$DEFCONFIG"
           grep -q '^CONFIG_REKERNEL_NETWORK=y$' "$DEFCONFIG" || echo "CONFIG_REKERNEL_NETWORK=y" >> "$DEFCONFIG"
+          grep -q '^CONFIG_REKERNEL_LEGACY_NETLINK=y$' "$DEFCONFIG" || echo "CONFIG_REKERNEL_LEGACY_NETLINK=y" >> "$DEFCONFIG"
 
       - name: 配置内核选项
         working-directory: ${{ env.KERNEL_ROOT }}
